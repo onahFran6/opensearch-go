@@ -91,6 +91,12 @@ type SearchHits struct {
 	Hits     []SearchHit `json:"hits"`
 }
 
+// NestedIdentity describes which nested document matched in an inner_hits response.
+type NestedIdentity struct {
+	Field  string `json:"field"`
+	Offset int    `json:"offset"`
+}
+
 // SearchHit is a sub type of SearchResp containing information of the search hit with an unparsed Source field
 type SearchHit struct {
 	Index     string          `json:"_index"`
@@ -109,6 +115,7 @@ type SearchHit struct {
 	PrimaryTerm    *int                    `json:"_primary_term"`
 	Highlight      map[string][]string     `json:"highlight"`
 	MatchedQueries []string                `json:"matched_queries"`
+	Nested         *NestedIdentity         `json:"_nested,omitempty"`
 }
 
 // Suggest is a sub type of SearchResp containing information of the suggest field
